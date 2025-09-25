@@ -1,0 +1,17 @@
+### Login Request to retrieve a token
+#POST http://localhost:4005/login
+#Content-Type: application/json
+#
+#{
+#  "email": "testuser@test.com",
+#  "password": "password123"
+#}
+
+### Login Request to retreive a token
+POST http://localhost:4004/auth/login
+Content-Type: application/json
+
+{
+  "email": "testuser@test.com",
+  "password": "password123"
+}

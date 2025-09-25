@@ -1,0 +1,11 @@
+### Updates an existing patient entity
+PUT http://localhost:4000/patients/123e4567-e89b-12d3-a456-426614174000
+Content-Type: application/json
+
+{
+  "name": "John Doeroppppp xxxxy",
+  "email": "ghg@gmail.comm",
+  "address": "woz street",
+  "dateOfBirth": "1987-08-11"
+}
+###

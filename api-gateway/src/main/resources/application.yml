@@ -1,0 +1,99 @@
+#
+#server:
+#  port: 4004 # Gateway listens on port 4004
+#
+#spring:
+#  cloud:
+#    gateway:
+#      routes:
+#        # Route for /api/patients/** to patient-service
+#        - id: patient-service-route
+#          uri: http://patient-service:4000
+#          predicates:
+#            - Path=/api/patients/**
+#          filters:
+#            - StripPrefix=1
+#            - JwtValidation
+#
+#      # Route for /api/docs/patients to patient-service /v3/api-docs
+#        - id: api-docs-patient-route
+#          uri: http://patient-service:4000
+#          predicates:
+#            - Path=/api-docs/patients
+#          filters:
+#            - RewritePath=/api-docs/patients,/v3/api-docs
+#
+#
+#
+
+
+
+server:
+  port: 4004 # Gateway listens on port 4004
+
+spring:
+  cloud:
+    gateway:
+      server:
+        webflux:
+          routes:
+            # Route for /api/patients/** to patient-service
+            - id: patient-service-route
+              uri: http://patient-service:4000
+              predicates:
+                - name: Path
+                  args:
+                    pattern: /api/patients/**
+              filters:
+                - name: StripPrefix
+                  args:
+                    parts: 1
+                - name: JwtValidation #spring will look for any bean class that has this prefix and the suffix as the GatewayFilterFactory
+#
+
+            # Route for /api/docs/patients to patient-service /v3/api-docs
+            - id: api-docs-patient-route
+              uri: http://patient-service:4000
+              predicates:
+                - name: Path
+                  args:
+                    pattern: /api-docs/patients
+              filters:
+                - name: RewritePath
+                  args:
+                    regexp: /api-docs/patients
+                    replacement: /v3/api-docs
+
+            ## http://localhost:4004/auth/login
+            ## API GATEWAY -> http://auth-service:4005/login
+
+#            - id: auth-service-route
+#              uri: http://auth-service:4005
+#              predicates:
+#                - Path=/auth/**
+#              filters:
+#                - StripPrefix=1
+
+            - id: auth-service-route
+              uri: http://auth-service:4005
+              predicates:
+                - name: Path
+                  args:
+                    pattern: /auth/**
+              filters:
+                - name: StripPrefix
+                  args:
+                    parts: 1
+
+            # Route for /api/docs/patients to auth-service /v3/api-docs
+            - id: api-docs-auth-route
+              uri: http://auth-service:4005
+              predicates:
+                - name: Path
+                  args:
+                    pattern: /api-docs/auth
+              filters:
+                - name: RewritePath
+                  args:
+                    regexp: /api-docs/auth
+                    replacement: /v3/api-docs
